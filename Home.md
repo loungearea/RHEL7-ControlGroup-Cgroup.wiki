@@ -1,12 +1,50 @@
 Welcome to the ControlGroup CGroup wiki! 
 
 Antes de analisar cgroup, precisamos entender o systemd. Com os comandos abaixo podemos observar que o systemd (/usr/lib/systemd/systemd) é o process ID 1:
-
 	# pstree -Aacp
 	# ps -aef --forest
-	# systemd-cgls
 	# lsof /usr/lib/systemd/systemd
 	# fuser /usr/lib/systemd/systemd
+
+Observe a saída do "# systemd-cgls":
+
+    ├─1 /usr/lib/systemd/systemd --switched-root --system --deserialize 21
+    ├─user.slice
+    │ ├─user-1003.slice
+    │ │ └─session-146.scope
+    │ │   ├─48131 sshd: user3@pts/2
+    │ │   └─48132 -bash
+    │ ├─user-1000.slice
+    │ │ └─session-20.scope
+    │ │   ├─41255 sshd: rack@pts/1
+    │ │   ├─47929 su - user1
+    │ │   ├─47981 su - user2
+    │ │   └─48084 bash
+    │ └─user-0.slice
+    │   ├─session-16.scope
+    │   │ ├─40881 sshd: root@pts/0
+    │   │ ├─40885 -bash
+    │   └─session-2.scope
+    │     ├─  929 login -- root
+    │     └─11549 -bash
+    └─system.slice
+      ├─httpd.service
+      │ ├─41141 /usr/sbin/httpd -DFOREGROUND
+      │ ├─41142 /usr/sbin/httpd -DFOREGROUND
+      │ ├─41146 /usr/sbin/httpd -DFOREGROUND
+      │ ├─42943 /usr/sbin/httpd -DFOREGROUND
+      ├─rhnsd.service
+      │ └─1235 rhnsd
+      ├─sshd.service
+      │ └─1218 /usr/sbin/sshd -D
+      ├─tuned.service
+
+
+
+* service - Um processo ou um grupo de processos que o systemd administra através os unit files.
+* scope - Um grupo de processos temporário como sessões de ssh, containers, vms.
+* slice - Um agrupamento de services ou scopes que organiza-os de forma hierárquica.
+
 
 ![](https://zdnet4.cbsistatic.com/hub/i/r/2014/10/05/7aae1747-4ce3-11e4-b6a0-d4ae52e95e57/resize/770xauto/18da74f84bd4ac1ec66866c20d2fbf57/systemdcomponents-svg.png)
 
