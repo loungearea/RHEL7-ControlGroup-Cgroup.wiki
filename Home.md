@@ -1,6 +1,7 @@
 Welcome to the ControlGroup CGroup wiki! 
 
 Antes de analisar cgroup, precisamos entender o systemd. Com os comandos abaixo podemos observar que o systemd (/usr/lib/systemd/systemd) é o process ID 1:
+
 	# pstree -Aacp
 	# ps -aef --forest
 	# lsof /usr/lib/systemd/systemd
