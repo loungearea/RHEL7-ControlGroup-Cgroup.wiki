@@ -179,11 +179,11 @@ Para evidenciar cada item:
 	# top
 	# systemd-cgtop
 
-O problema é que um único processo "ab" gargala em uma cpu.
-Vamos encapsular o "ab" limitando por usuário - já que "ab" não é um systemd service.
+  O problema é que um único processo "ab" egargala em uma cpu.
+  Vamos encapsular o "ab" limitando por usuário - já que "ab" não é um systemd service.
 
-# systemctl status cgconfig
-# systemctl status cgred
+    # systemctl status cgconfig
+    # systemctl status cgred
 
-### Creating /etc/cgconfig.conf:
+    ### Creating /etc/cgconfig.conf:
 
