@@ -39,12 +39,19 @@ Observe a saída do "# systemd-cgls":
       │ └─1218 /usr/sbin/sshd -D
       ├─tuned.service
 
-
-
 * service - Um processo ou um grupo de processos que o systemd administra através os unit files.
 * scope - Um grupo de processos temporário como sessões de ssh, containers, vms.
 * slice - Um agrupamento de services ou scopes que organiza-os de forma hierárquica.
 
+For further information:
+
+    # man 5 systemd.resource-control
+    # man 5 systemd.unit
+    # man 5 systemd.slice
+    # man 5 systemd.scope
+    # man 5 systemd.service
+    # yum install -y kernel-doc
+    # more /usr/share/doc/kernel-doc-*/Documentation/scheduler/sched-bwc.txt
 
 ![](https://zdnet4.cbsistatic.com/hub/i/r/2014/10/05/7aae1747-4ce3-11e4-b6a0-d4ae52e95e57/resize/770xauto/18da74f84bd4ac1ec66866c20d2fbf57/systemdcomponents-svg.png)
 
