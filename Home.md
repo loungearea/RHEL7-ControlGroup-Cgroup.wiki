@@ -1,7 +1,15 @@
-Welcome to the RHEL7-ControlGroup-Cgroup wiki!
-# RHEL7-ControlGroup-Cgroup
+Welcome to the ControlGroup CGroup wiki! 
 
-RHEL 7 - Control Group - CGroup
+Antes de analisar cgroup, precisamos entender o systemd. Com os comandos abaixo podemos observar que o systemd (/usr/lib/systemd/systemd) é o process ID 1:
+
+	# pstree -Aacp
+	# ps -aef --forest
+	# systemd-cgls
+	# lsof /usr/lib/systemd/systemd
+	# fuser /usr/lib/systemd/systemd
+
+![](https://zdnet4.cbsistatic.com/hub/i/r/2014/10/05/7aae1747-4ce3-11e4-b6a0-d4ae52e95e57/resize/770xauto/18da74f84bd4ac1ec66866c20d2fbf57/systemdcomponents-svg.png)
+
 Serviços systemd de RHEL7 possuem limitadores do uso de CPU em 3 formas:
 
 	CPUQuota.....: % de CPU
@@ -132,9 +140,4 @@ Vamos encapsular o "ab" limitando por usuário - já que "ab" não é um systemd
 # systemctl status cgred
 
 ### Creating /etc/cgconfig.conf:
-
-
-
-
-
 
