@@ -60,7 +60,7 @@ Serviços systemd de RHEL7 possuem limitadores do uso de CPU em 3 formas:
 
 	CPUQuota.....: % de CPU
 	CPUShares....: equivalente a renice
-	CPUAccounting: ???
+	CPUAccounting: coleta uso de CPU 
 
 De forma permanente: "isso altera os arquivos .conf"
 
